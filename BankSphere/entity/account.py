@@ -1,8 +1,14 @@
 
 from abc import ABC, abstractmethod
+from exception.insufficient_balance_error import InsufficientBalanceError
+from exception.invalid_transaction_amount_error import InvalidTransactionAmountError
+
 
 class Account(ABC):
     def __init__(self, account_id=None, customer_id=None, account_type=None, balance=0.0, opened_date=None, status="Active"):
+        if type(self) is Account:
+            raise TypeError("Account is abstract and cannot be instantiated")
+
         self._account_id = account_id
         self._customer_id = customer_id
         self._account_type = account_type
@@ -62,12 +68,12 @@ class Account(ABC):
 
     def deposit(self, amount):
         if amount <= 0:
-            raise ValueError("Deposit amount must be positive")
+            raise InvalidTransactionAmountError("Deposit amount must be greater than zero")
         self._balance += amount
 
     def withdraw(self, amount):
         if amount <= 0:
-            raise ValueError("Withdrawal amount must be positive")
+            raise InvalidTransactionAmountError("Withdrawal amount must be greater than zero")
         if amount > self._balance:
-            raise ValueError("Insufficient account balance")
+            raise InsufficientBalanceError("Insufficient account balance")
         self._balance -= amount

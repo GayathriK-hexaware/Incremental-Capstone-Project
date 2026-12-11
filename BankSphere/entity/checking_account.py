@@ -1,4 +1,7 @@
 from entity.account import Account
+from exception.insufficient_balance_error import InsufficientBalanceError
+from exception.invalid_transaction_amount_error import InvalidTransactionAmountError
+
 
 class CheckingAccount(Account):
     def __init__(self, account_id=None, customer_id=None, balance=0.0, opened_date=None, status="Active", overdraft_limit=0.0):
@@ -17,7 +20,7 @@ class CheckingAccount(Account):
 
     def withdraw(self, amount):
         if amount <= 0:
-            raise ValueError("Withdrawal amount must be positive")
+            raise InvalidTransactionAmountError("Withdrawal amount must be greater than zero")
         if amount > self._balance + self._overdraft_limit:
-            raise ValueError("Overdraft limit exceeded")
+            raise InsufficientBalanceError("Overdraft limit exceeded")
         self._balance -= amount

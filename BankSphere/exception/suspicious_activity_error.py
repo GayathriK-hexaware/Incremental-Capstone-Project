@@ -1,0 +1,2 @@
+class SuspiciousActivityError(Exception):
+    pass

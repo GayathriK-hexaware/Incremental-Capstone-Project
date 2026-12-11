@@ -1,3 +1,6 @@
+from exception.invalid_transaction_amount_error import InvalidTransactionAmountError
+
+
 class Transaction:
     def __init__(self, transaction_id=None, account_id=None, transaction_type=None, amount=0.0, transaction_date=None, related_account_id=None):
         self._transaction_id = transaction_id
@@ -38,7 +41,7 @@ class Transaction:
     @amount.setter
     def amount(self, value):
         if value <= 0:
-            raise ValueError("Transaction amount must be positive")
+            raise InvalidTransactionAmountError("Transaction amount must be greater than zero")
         self._amount = value
 
     @property
@@ -57,8 +60,27 @@ class Transaction:
     def related_account_id(self, value):
         self._related_account_id = value
 
-    def execute(self):
+    def execute(self, account=None):
+        if account is not None:
+            if self._transaction_type == "Deposit":
+                account.deposit(self._amount)
+            elif self._transaction_type == "Withdrawal":
+                account.withdraw(self._amount)
         print("Transaction executed")
 
-    def reverse(self):
+    def reverse(self, account=None):
+        if account is not None:
+            if self._transaction_type == "Deposit":
+                account.withdraw(self._amount)
+            elif self._transaction_type == "Withdrawal":
+                account.deposit(self._amount)
         print("Transaction reversed")
+    def __str__(self):
+        return (
+            f"\nTransaction ID   : {self.transaction_id}"
+            f"\nAccount ID       : {self.account_id}"
+            f"\nType             : {self.transaction_type}"
+            f"\nAmount           : {self.amount}"
+            f"\nTransaction Date : {self.transaction_date}"
+            f"\nRelated Account  : {self.related_account_id}"
+        )

@@ -53,3 +53,13 @@ class FraudFlag:
             raise ValueError("Fraud flag has already been reviewed")
 
         self._reviewed = True
+        
+    def __str__(self):
+        return (
+            f"\nFraud Flag ID  : {self.flag_id}"
+            f"\nTransaction ID : {self.transaction_id}"
+            f"\nReason         : {self.reason}"
+            f"\nFlagged On     : {self.flagged_on}"
+            f"\nReviewed       : {'Yes' if self.reviewed else 'No'}"
+            "\n----------------------------------------"
+        )

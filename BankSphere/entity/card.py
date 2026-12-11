@@ -56,3 +56,12 @@ class Card:
     
     def can_authorize(self):
         return self._status != "Blocked" and not self.is_expired()
+
+    def __str__(self):
+        return (
+            f"\nCard ID      : {self.card_id}"
+            f"\nAccount ID   : {self.account_id}"
+            f"\nCard Number  : {self.card_number_masked}"
+            f"\nExpiry Date  : {self.expiry_date}"
+            f"\nStatus       : {self.status}"
+        )

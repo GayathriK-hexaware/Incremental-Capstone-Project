@@ -1,0 +1,2 @@
+class AccountFrozenError(Exception):
+    pass

@@ -1,0 +1,3 @@
+
+class InvalidTransactionAmountError(Exception):
+    pass
