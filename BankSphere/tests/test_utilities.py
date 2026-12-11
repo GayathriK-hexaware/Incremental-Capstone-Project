@@ -58,7 +58,7 @@ class TestUtilities(unittest.TestCase):
 
         self.assertIn("Unable to connect", str(context.exception))
 
-    @patch("util.database_context.DBConnection.get_connection")
+    @patch("dao.database_context.DBConnection.get_connection")
     def test_execute_query(self, mock_connection):
         connection = Mock()
         cursor = Mock()
@@ -83,7 +83,7 @@ class TestUtilities(unittest.TestCase):
         self.assertEqual(result[0]["CustomerID"], 1)
         self.assertEqual(result[0]["FirstName"], "Arun")
 
-    @patch("util.database_context.DBConnection.get_connection")
+    @patch("dao.database_context.DBConnection.get_connection")
     def test_execute_non_query(self, mock_connection):
         connection = Mock()
         cursor = Mock()

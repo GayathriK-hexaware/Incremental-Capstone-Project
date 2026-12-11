@@ -9,7 +9,7 @@ from entity.card import Card
 from entity.fraud_flag import FraudFlag
 from entity.transaction import Transaction
 from entity.transfer_transaction import TransferTransaction
-
+from exception.insufficient_balance_error import InsufficientBalanceError
 
 class TestEntities(unittest.TestCase):
 
@@ -49,8 +49,7 @@ class TestEntities(unittest.TestCase):
     def test_savings_account_withdrawal_exceeding_balance(self):
         account = SavingsAccount(balance=500)
 
-        # Current Account.withdraw() raises ValueError.
-        with self.assertRaises(ValueError):
+        with self.assertRaises(InsufficientBalanceError):
             account.withdraw(1000)
 
         self.assertEqual(account.balance, 500)
@@ -96,11 +95,10 @@ class TestEntities(unittest.TestCase):
             overdraft_limit=500
         )
 
-        with self.assertRaises(ValueError):
+        with self.assertRaises(InsufficientBalanceError):
             account.withdraw(1600)
 
         self.assertEqual(account.balance, 1000)
-
     def test_checking_account_rejects_negative_overdraft(self):
         with self.assertRaises(ValueError):
             CheckingAccount(overdraft_limit=-100)
